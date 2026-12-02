@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Butterworth Low-Pass Filter Design - Interactive Demonstration</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="style.css">
+</head><body>
+<header><span class="tag">&gt;_ DSP · Lecture 7 · Interactive</span>
+<h1>Butterworth Low-Pass Filter Design</h1>
+<div class="sub">Change the specification, pick N and f<sub>c</sub>, and see whether the filter meets it. Predict first, then experiment.</div></header>
+<main>
+<section>
+ <div class="card"><h2>Specification</h2>
+  <div class="row"><label>f<sub>p</sub> (Hz)<input id="fp" type="number" min="1" step="1"></label><label>f<sub>s</sub> (Hz)<input id="fs" type="number" min="1" step="1"></label></div>
+  <div class="row"><label>A<sub>p</sub> (dB)<input id="Ap" type="number" min="0.1" max="10" step="0.1"></label><label>A<sub>s</sub> (dB)<input id="As" type="number" min="1" max="120" step="1"></label></div>
+  <small class="sub">A<sub>p</sub>, A<sub>s</sub> are attenuations in dB (positive). Need f<sub>s</sub> &gt; f<sub>p</sub> and A<sub>s</sub> &gt; A<sub>p</sub>.</small>
+ </div>
+ <div class="card"><h2>Filter</h2>
+  <label>Order N <span class="val" id="Nv"></span><input id="N" type="range" min="1" max="10" step="1"></label>
+  <label>Cutoff f<sub>c</sub> (Hz) <span class="val" id="fcv"></span><input id="fc" type="range" min="100" max="5000" step="1"></label>
+  <div><button id="btnN" class="alt">Set N = N<sub>min</sub></button><button id="btnMid" class="alt">Set f<sub>c</sub> = midpoint</button></div>
+  <div style="margin-top:8px"><b>Presets</b><br><button data-p="ex">Lecture Ex. 3.1</button><button data-p="3db">A<sub>p</sub> = 3 dB</button><button data-p="tight">Tight</button><button class="rs" id="reset">Reset</button></div>
+ </div>
+ <div class="card"><h2>Parameter meaning</h2><div style="font-size:12px">N: slope in the stopband (20N dB/decade).<br>f<sub>c</sub>: the -3.01 dB frequency.<br>f<sub>p</sub>, A<sub>p</sub>: passband edge and max loss there.<br>f<sub>s</sub>, A<sub>s</sub>: stopband edge and min loss there.</div></div>
+</section>
+<section>
+ <div class="card"><h2>Gain response</h2><canvas id="cv" width="900" height="520"></canvas>
+  <div style="font-size:12px;margin-top:6px">Blue: |H| in dB. Shaded pink: forbidden stopband region. Shaded cyan: forbidden passband region. Squares: spec points.</div></div>
+ <div class="card"><h2>Results</h2><table id="res"></table></div>
+ <div class="card"><h2>Equations (with your numbers)</h2><div class="eqbox" id="e1"></div><div class="eqbox" id="e2"></div><div class="eqbox" id="e3"></div><div class="eqbox" id="e4"></div></div>
+ <div class="card"><h2>Predict · Experiment · Observe</h2><div id="qs"></div><button class="rs" id="qreset">Reset questions</button></div>
+</section>
+</main>
+<footer>Source of the equations: Lecture 7 (Dr. Amel Mohamed Mahmoud). Corrections: A<sub>p</sub>, A<sub>s</sub> are attenuations (dB). ω = 2πf; ratios of frequencies use Hz directly.</footer>
+<script src="assets/katex/katex.min.js"></script><script src="script.js"></script>
+</body></html>
